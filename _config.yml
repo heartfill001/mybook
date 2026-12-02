@@ -1,0 +1,25 @@
+# Book settings
+title: 麒麟系统上的 Jupyter Book
+author: 枢
+copyright: "2026"
+logo: ""
+
+# 只把这些文件当书稿，README 和工作流不参与构建
+exclude_patterns: [README.md, ".github/**", "*.log"]
+
+# Force re-execution of notebooks on each build.
+execute:
+  execute_notebooks: "off"
+
+# Information about where the book exists on the web
+repository:
+  url: ""
+  path_to_book: ""
+  branch: main
+
+# Add GitHub buttons to your book
+html:
+  use_issues_button: false
+  use_repository_button: false
+  home_page_in_navbar: true
+  baseurl: ""

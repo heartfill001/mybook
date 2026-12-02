@@ -1,0 +1,7 @@
+format: jb-book
+root: index
+chapters:
+  - file: 01-python
+  - file: 02-build
+  - file: 03-publish
+  - file: demo-notebook
