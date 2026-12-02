@@ -55,6 +55,41 @@ Pages 的 Source 要选 **Deploy from a branch** → `gh-pages` / `(root)`。
 **注意：本地 `_build/html` 可以不重新构建**，云端会自己构建。
 本地构建的作用只是预览效果（`./jb.sh preview`）。
 
+## 不装任何软件也能改：网页端编辑
+
+因为构建全部在云端完成，**改稿这件事完全可以离开本机**。三个入口，按场景选：
+
+### 改几个字：GitHub 网页
+
+打开 <https://github.com/heartfill001/mybook>，点进目标 `.md`，右上角**铅笔图标**，
+改完点 **Commit changes** 提交到 `main` 即可。
+
+新建文件走 **Add file → Create new file**；插图直接把图片**拖进编辑框**，会自动上传。
+
+### 新增章节或批量改：github.dev
+
+在仓库页面按键盘 **`.`**（英文句点），会直接进入网页版 VS Code：
+<https://github.dev/heartfill001/mybook>
+
+左侧有文件树，能同时打开多个文件，Markdown 可以按 `Ctrl+Shift+V` 预览。
+**新建章节必须用它或本地**——因为要同时改 `_toc.yml`，网页单文件模式做不到。
+
+### 想预览真实效果：仍然得靠本地
+
+网页端两个入口都**看不到 Jupyter Book 构建后的样子**：网页编辑器只显示 Markdown 源码，
+github.dev 的预览用的是通用 Markdown 渲染，不认识 `{note}`、`{tab-set}` 这类指令。
+
+所以调排版时还是老老实实用本地 `./jb.sh watch`。
+
+```{admonition} 网页编辑唯一要记住的坑
+:class: warning
+
+新建章节是**两步**：① 建 `.md` 文件 ② 在 `_toc.yml` 的 `chapters:` 下加一行 `- file: 文件名`
+（不带 `.md` 后缀）。
+
+只做第一步，提交会成功、构建也成功，但那一章**不会出现在书上**，而且没有任何报错。
+```
+
 ## 三种托管方式的横向对比
 
 | 方式 | 适用 | 代价 |
