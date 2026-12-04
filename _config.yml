@@ -5,7 +5,8 @@ copyright: "2026"
 logo: ""
 
 # 只把这些文件当书稿，README 和工作流不参与构建
-exclude_patterns: [README.md, ".github/**", "*.log"]
+# Untitled* / untitled* 是 JupyterLab 里点"新建"留下的空壳，不应进书
+exclude_patterns: [README.md, ".github/**", "*.log", "Untitled*", "untitled*"]
 
 # Force re-execution of notebooks on each build.
 execute:
@@ -23,3 +24,9 @@ html:
   use_repository_button: false
   home_page_in_navbar: true
   baseurl: ""
+
+# 站点图标：让浏览器标签页有图标，同时消除对根路径 /favicon.ico 的 404 探测
+sphinx:
+  config:
+    html_favicon: _static/favicon.ico
+
