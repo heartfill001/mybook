@@ -62,6 +62,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = '03-publish';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Notebook 也能直接进书" href="demo-notebook.html" />
@@ -367,7 +368,13 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">关键取舍：构建放本地还是放云端</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">云端那一步做了什么</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">以后更新的节奏</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">三种托管方式的横向对比</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">不装任何软件也能改：网页端编辑</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#github">改几个字：GitHub 网页</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#github-dev">新增章节或批量改：github.dev</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">想预览真实效果：仍然得靠本地</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">三种托管方式的横向对比</a></li>
 </ul>
             </nav>
         </div>
@@ -464,7 +471,36 @@ GitHub 用的是标准 x86 Ubuntu，<code class="docutils literal notranslate"><
 本地构建的作用只是预览效果（<code class="docutils literal notranslate"><span class="pre">./jb.sh</span> <span class="pre">preview</span></code>）。</p>
 </section>
 <section id="id6">
-<h2>三种托管方式的横向对比<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<h2>不装任何软件也能改：网页端编辑<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>因为构建全部在云端完成，<strong>改稿这件事完全可以离开本机</strong>。三个入口，按场景选：</p>
+<section id="github">
+<h3>改几个字：GitHub 网页<a class="headerlink" href="#github" title="Link to this heading">#</a></h3>
+<p>打开 <a class="github reference external" href="https://github.com/heartfill001/mybook">heartfill001/mybook</a>，点进目标 <code class="docutils literal notranslate"><span class="pre">.md</span></code>，右上角<strong>铅笔图标</strong>，
+改完点 <strong>Commit changes</strong> 提交到 <code class="docutils literal notranslate"><span class="pre">main</span></code> 即可。</p>
+<p>新建文件走 <strong>Add file → Create new file</strong>；插图直接把图片<strong>拖进编辑框</strong>，会自动上传。</p>
+</section>
+<section id="github-dev">
+<h3>新增章节或批量改：github.dev<a class="headerlink" href="#github-dev" title="Link to this heading">#</a></h3>
+<p>在仓库页面按键盘 <strong><code class="docutils literal notranslate"><span class="pre">.</span></code></strong>（英文句点），会直接进入网页版 VS Code：
+<a class="reference external" href="https://github.dev/heartfill001/mybook">https://github.dev/heartfill001/mybook</a></p>
+<p>左侧有文件树，能同时打开多个文件，Markdown 可以按 <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+V</span></code> 预览。
+<strong>新建章节必须用它或本地</strong>——因为要同时改 <code class="docutils literal notranslate"><span class="pre">_toc.yml</span></code>，网页单文件模式做不到。</p>
+</section>
+<section id="id7">
+<h3>想预览真实效果：仍然得靠本地<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>网页端两个入口都<strong>看不到 Jupyter Book 构建后的样子</strong>：网页编辑器只显示 Markdown 源码，
+github.dev 的预览用的是通用 Markdown 渲染，不认识 <code class="docutils literal notranslate"><span class="pre">{note}</span></code>、<code class="docutils literal notranslate"><span class="pre">{tab-set}</span></code> 这类指令。</p>
+<p>所以调排版时还是老老实实用本地 <code class="docutils literal notranslate"><span class="pre">./jb.sh</span> <span class="pre">watch</span></code>。</p>
+<div class="warning admonition">
+<p class="admonition-title">网页编辑唯一要记住的坑</p>
+<p>新建章节是<strong>两步</strong>：① 建 <code class="docutils literal notranslate"><span class="pre">.md</span></code> 文件 ② 在 <code class="docutils literal notranslate"><span class="pre">_toc.yml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">chapters:</span></code> 下加一行 <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">file:</span> <span class="pre">文件名</span></code>
+（不带 <code class="docutils literal notranslate"><span class="pre">.md</span></code> 后缀）。</p>
+<p>只做第一步，提交会成功、构建也成功，但那一章<strong>不会出现在书上</strong>，而且没有任何报错。</p>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2>三种托管方式的横向对比<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>方式</p></th>
@@ -563,7 +599,13 @@ GitHub 用的是标准 x86 Ubuntu，<code class="docutils literal notranslate"><
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">关键取舍：构建放本地还是放云端</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">云端那一步做了什么</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">以后更新的节奏</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">三种托管方式的横向对比</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">不装任何软件也能改：网页端编辑</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#github">改几个字：GitHub 网页</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#github-dev">新增章节或批量改：github.dev</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">想预览真实效果：仍然得靠本地</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">三种托管方式的横向对比</a></li>
 </ul>
   </nav></div>
 
